@@ -29,14 +29,14 @@ GOV = "https://assets.publishing.service.gov.uk/media/"
 # name -> (module, source id, fixture, original sha, file url, landing, publication date, edition)
 CASES = {
     "psf": (
-        ons_psf, "ons_psf", FX / "ons2/psf_aug2026.trimmed.xlsx",
+        ons_psf, "ons_psf", FX / "ons2/psf_oct2026.trimmed.xlsx",
         "4cc5dded99d4bf06b8df9c3d9ef4e09a903c96208ba54626e6db507a07129b7e",
         ONS + "file?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/datasets/"
         "publicsectorfinancesappendixatables110/current/"
         "publicsectorfinancessummarytablesappendixafinal.xlsx",
         ONS + "economy/governmentpublicsectorandtaxes/publicsectorfinance/datasets/"
         "publicsectorfinancesappendixatables110",
-        "2026-09-22", "ONS Public sector finances, August 2026",
+        "2026-11-20", "ONS Public sector finances, October 2026",
     ),
     "hh": (
         ons_households, "ons_households", FX / "ons2/familiesandhouseholdsuk2025.trimmed.xlsx",
@@ -159,22 +159,22 @@ def test_psf_tme_and_gross_expenditure_are_separate_definitions(all_rows):
 @pytest.mark.parametrize(
     ("sid", "fy", "value", "sheet", "cell", "unit"),
     [
-        ("cg_receipts", "2025-26", 1175063.0, "PSA6C_3", "B63", "gbp_m"),
-        ("cg_receipts", "2024-25", 1090205.0, "PSA6C_3", "B62", "gbp_m"),
-        ("cg_net_borrowing", "2025-26", 126535.0, "PSA6C_3", "F63", "gbp_m"),
-        ("cg_net_borrowing", "2024-25", 150033.0, "PSA6C_3", "F62", "gbp_m"),
+        ("cg_receipts", "2025-26", 1175022.0, "PSA6C_3", "B63", "gbp_m"),
+        ("cg_receipts", "2024-25", 1090125.0, "PSA6C_3", "B62", "gbp_m"),
+        ("cg_net_borrowing", "2025-26", 126576.0, "PSA6C_3", "F63", "gbp_m"),
+        ("cg_net_borrowing", "2024-25", 150113.0, "PSA6C_3", "F62", "gbp_m"),
         ("cg_debt_interest", "2025-26", 96839.0, "PSA6B_2", "B63", "gbp_m"),
         ("cg_debt_interest", "2024-25", 85261.0, "PSA6B_2", "B62", "gbp_m"),
-        ("ps_net_borrowing_ex_banks", "2025-26", 134286.0, "PSA1", "D63", "gbp_m"),
+        ("ps_net_borrowing_ex_banks", "2025-26", 134327.0, "PSA1", "D63", "gbp_m"),
         ("ps_net_debt_gbp_bn", "2025-26", 2916.8, "PSA1", "G63", "gbp_bn"),
-        ("ps_net_debt_pct_gdp", "2025-26", 93.3, "PSA1", "H63", "pct_gdp"),
+        ("ps_net_debt_pct_gdp", "2025-26", 93.0, "PSA1", "H63", "pct_gdp"),
     ],
 )
 def test_psf_values(all_rows, sid, fy, value, sheet, cell, unit):
     r = one(all_rows["psf"], f"ons_psf.{sid}", fy)
     assert (r.value, r.prov.sheet, r.prov.cell_or_range, r.unit) == (value, sheet, cell, unit)
     assert (r.period_basis, r.geography, r.prov.status) == ("fiscal_year", "UK", "outturn")
-    assert r.prov.vintage == "ONS Public sector finances, published 22 September 2026"
+    assert r.prov.vintage == "ONS Public sector finances, published 20 November 2026"
 
 
 def test_psf_years_fy_only_from_2015_16(all_rows):
@@ -184,7 +184,7 @@ def test_psf_years_fy_only_from_2015_16(all_rows):
 
 def test_psf_cdid_with_sign_prefix_and_space_found(all_rows):
     # ' -NMFJ' and ' -J5II' carry a space and a sign in row 6; located by stripped CDID
-    assert one(all_rows["psf"], "ons_psf.cg_net_borrowing", "2025-26").value == 126535.0
+    assert one(all_rows["psf"], "ons_psf.cg_net_borrowing", "2025-26").value == 126576.0
 
 
 def test_psf_missing_cdid_raises(tmp_path):

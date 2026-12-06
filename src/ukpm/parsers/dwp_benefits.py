@@ -1,4 +1,4 @@
-"""DWP benefit expenditure and caseload tables, Spring Forecast 2026 (xlsx).
+"""DWP benefit expenditure and caseload tables, Autumn Forecast 2026 (xlsx; Spring 2026 also read).
 
 Sheets used:
 - `Table 1a` (expenditure by benefit, GBP million, nominal terms). Geography is Great Britain
@@ -14,7 +14,7 @@ Sheets used:
   caseloads". Caseloads overlap (a person can claim several benefits), so there is NO total
   caseload and none may be computed. `BENEFIT_PAIRS` pairs 16 Table 1a spend series with a
   Table 1c caseload series for the per-benefit pages.
-Sheets skipped: Contents, Notes, GB welfare (GB view of the same lines), Benefit summary table,
+Sheets skipped: Contents, Notes, GB welfare (GB view of the same lines), DWP Benefit Summary,
 Table 1b (real terms, deflator-dependent), Tables 2a to 4 (breakdowns, not in the first slice),
 Non-DWP Welfare, and the per-benefit sheets.
 
@@ -41,7 +41,13 @@ T1C_ANCHOR = "Table 1c: Caseloads by benefit,"
 T1C_STOP = "* summing the rows of caseloads"
 UKW = "UK welfare "
 UKW_START = "united kingdom welfare spending, \n£ billion, nominal terms"
-UKW_STOP = "united kingdom welfare spending including"
+# The nominal block ends at the next block heading: Spring 2026 had "...including Cost of Living
+# payments"; Autumn 2026 has "...wider welfare" (which also holds benefits funded by local
+# authorities, no longer a line of the main block).
+UKW_STOP = (
+    "united kingdom welfare spending including",
+    "united kingdom welfare spending, wider welfare",
+)
 FIRST_YEAR = "2015-16"
 _FY = re.compile(r"^\d{4}/\d{2}$")
 

@@ -1,13 +1,13 @@
 """ONS Public Sector Finances, Appendix A tables 1 to 10 (xlsx): central government aggregates.
 
-Sheets used (names exact): PSA6L, PSA6B_2, PSA6C_3, PSA1. Layout read from the real August 2026
-file (sha256 4cc5dded...): row 5 holds the column headings (with unit), row 6 the dataset
+Sheets used (names exact): PSA6L, PSA6B_2, PSA6C_3, PSA1. Layout read from the real October 2026
+file (sha256 5d78b822...): row 5 holds the column headings (with unit), row 6 the dataset
 identifier codes (CDIDs, sometimes with a leading space or a sign prefix such as ' -NMFJ'), and
 column A the period label. Columns are found by CDID in row 6, then checked against a keyword in
 the row 5 heading and the unit in that heading; a mismatch raises LayoutError. Only financial-year
 rows (label 'Apr 2025 to Mar 2026') from 2015-16 are emitted; calendar-year, quarterly and
 monthly rows are skipped. All values are outturn (provisional for the latest year and restated
-every month; the vintage is the release edition, e.g. 'ONS Public sector finances, August 2026').
+every month; the vintage is the release edition, e.g. 'ONS Public sector finances, October 2026').
 
 TWO EXPENDITURE DEFINITIONS, NEVER MIXED (docs/sources/new-sources-2-ons.md):
 - ons_psf.cg_tme: central government total managed expenditure (PSA6L, CDID ECOD; PSF note 21 =

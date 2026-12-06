@@ -2,9 +2,9 @@ Trimmed fixtures: real cell values copied at their ORIGINAL A1 addresses from th
 (unrelated rows and sheets blanked or dropped), saved as xlsx. Fetched 2026-10-15. OGL v3.0.
 
 NS_Table.trimmed.xlsx  (sheet Receipts_Annually: header row 6 and rows for 2015-16, 2024-25, 2025-26)
-  sha256 aa50f14e29e56df874b3b23e20263ae2a6f1dc0c7b8d75314970b3276a30203c
-  original https://assets.publishing.service.gov.uk/media/6aa923f20420ac660805f7f2/NS_Table.ods
-  original sha256 2cadbec4c57e8626dae26c9f46975375eb2d0c07e40a94070a3c6ccc64403cab
+  sha256 cae2ef99ff5f29b65c464c221a54c151a1bdd5ef589e953f82bd869e6ea7f4a6
+  original https://assets.publishing.service.gov.uk/media/6af706889be17c68c69ca800/NS_Table.ods
+  original sha256 485a2fef86fbdc1339547253e401029e49a9cae781210affdebd1fa87caddc22
 Table_2.5.trimmed.xlsx (sheets 2_5_IT_Liabilities_2023-24 and 2026-27, complete)
   sha256 908ce022724bcc7ef5672e962ed6623b7901f44dffc0967deeba47d38ef3c624
   original https://assets.publishing.service.gov.uk/media/6a5a4b987eb057103bd946a5/Table_2.5_Income_Tax_liabilites_by_income_range.ods

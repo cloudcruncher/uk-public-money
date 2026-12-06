@@ -1,4 +1,4 @@
-"""DWP Table 1c caseloads and the BENEFIT_PAIRS table, against the trimmed Spring Forecast 2026."""
+"""DWP Table 1c caseloads and the BENEFIT_PAIRS table, against the trimmed Autumn Forecast 2026."""
 
 from __future__ import annotations
 
@@ -13,14 +13,14 @@ from ukpm.provenance import problems
 from ukpm.registry import load
 
 ROOT = Path(__file__).resolve().parent.parent
-PATH = ROOT / "tests/fixtures/dwp/spring_forecast_2026.trimmed.xlsx"
+PATH = ROOT / "tests/fixtures/dwp/autumn_forecast_2026.trimmed.xlsx"
 FETCHED = "2026-10-15T00:00:00Z"
 
 
 @cache
 def _meta(path: Path = PATH) -> FileMeta:
     s = next(x for x in load(ROOT / "data/sources.yml") if x.id == "dwp_benefits")
-    f = next(x for x in s.files if x.key == "dwp_spring_2026")
+    f = next(x for x in s.files if x.key == "dwp_autumn_2026")
     return FileMeta(s, f, f.sha256, f.file_url, FETCHED, path)
 
 
@@ -42,19 +42,19 @@ def _one(rows, sid, fy):
 def test_carers_allowance_in_payment_2025_26(caseload):
     r = _one(caseload, "dwp_benefits.caseload.carer_s_allowance.in_payment", "2025-26")
     assert (r.value, r.prov.sheet, r.prov.cell_or_range, r.prov.status) == (
-        1018.0,
+        1007.0,
         "Table 1c",
         "CC12",
-        "forecast",
+        "outturn",
     )
     assert (r.unit, r.geography, r.period_basis) == ("thousand_cases", "GB", "fiscal_year")
 
 
 def test_pip_in_payment_2025_26_and_outturn_year(caseload):
     r = _one(caseload, "dwp_benefits.caseload.personal_independence_payment.in_payment", "2025-26")
-    assert (r.value, r.prov.cell_or_range) == (3836.0, "CC52")
+    assert (r.value, r.prov.cell_or_range) == (3838.0, "CC52")
     r = _one(caseload, "dwp_benefits.caseload.personal_independence_payment.in_payment", "2023-24")
-    assert (r.value, r.prov.cell_or_range, r.prov.status) == (3163.0, "CA52", "outturn")
+    assert (r.value, r.prov.cell_or_range, r.prov.status) == (3175.0, "CA52", "outturn")
 
 
 def test_values_match_workbook_cells(caseload):

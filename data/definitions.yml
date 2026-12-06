@@ -195,7 +195,7 @@
   short: "How many people claim asylum, wait for a decision, get Home Office housing and support, and live in hotels"
   publisher: Home Office
   includes: [Asylum seekers in receipt of Home Office support at the end of each calendar year, Those of them housed in hotels]
-  excludes: [Pounds spent, People supported by other routes, Figures for the year ending June 2026 (not included here)]
+  excludes: [Pounds spent, People supported by other routes, Figures for the year ending September 2026 (not included here)]
   source_id: home_office_asylum
   series_ids: [home_office_asylum.claims, home_office_asylum.awaiting_decision, home_office_asylum.support, home_office_asylum.support_hotels]
   notes: "Counts of people, not pounds. Hotel counts are published from 2022. The Home Office accounts have no separate pounds figure for hotels. Figures are revised every quarter."
