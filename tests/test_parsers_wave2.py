@@ -30,7 +30,7 @@ GOV = "https://assets.publishing.service.gov.uk/media/"
 CASES = {
     "psf": (
         ons_psf, "ons_psf", FX / "ons2/psf_oct2026.trimmed.xlsx",
-        "4cc5dded99d4bf06b8df9c3d9ef4e09a903c96208ba54626e6db507a07129b7e",
+        "5d78b822c6a609f889770938f3675279a4afbaceac500535f490d3b68c030b7e",
         ONS + "file?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/datasets/"
         "publicsectorfinancesappendixatables110/current/"
         "publicsectorfinancessummarytablesappendixafinal.xlsx",

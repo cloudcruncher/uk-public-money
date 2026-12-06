@@ -1,5 +1,6 @@
 Trimmed fixtures: real cell values copied at their ORIGINAL A1 addresses from the publisher files
-(unrelated rows and sheets blanked or dropped), saved as xlsx. Fetched 2026-10-15. OGL v3.0.
+(unrelated rows and sheets blanked or dropped), saved as xlsx. Originally fetched 2026-10-15; NS_Table re-fetched Nov-Dec 2026 (2026-11-20
+edition); other files as dated below. OGL v3.0.
 
 NS_Table.trimmed.xlsx  (sheet Receipts_Annually: header row 6 and rows for 2015-16, 2024-25, 2025-26)
   sha256 cae2ef99ff5f29b65c464c221a54c151a1bdd5ef589e953f82bd869e6ea7f4a6

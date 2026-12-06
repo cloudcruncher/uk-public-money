@@ -371,6 +371,20 @@ def test_stitch_newest_publication_wins_and_old_is_superseded(make_row):
     assert set(chosen) == {("pesa.tme", "2023-24"), ("pesa.tme", "2022-23")}  # no interpolation
 
 
+def test_stale_series_flags_lines_only_in_a_superseded_edition(make_row):
+    old = {"publication_date": "2026-05-01", "edition": "Spring"}
+    new = {"publication_date": "2026-11-24", "edition": "Autumn"}
+    rows = [
+        make_row("d.kept", "2023-24", 1.0, **old),
+        make_row("d.kept", "2023-24", 2.0, **new),
+        make_row("d.gone", "2023-24", 3.0, **old),
+        make_row("d.only_new", "2023-24", 4.0, **new),
+        make_row("e.other_dataset", "2023-24", 5.0, **{**old, "dataset": "other"}),
+    ]
+    stale = reconcile.stale_series(rows)
+    assert set(stale) == {"d.gone"} and stale["d.gone"][1] == "Spring"
+
+
 def test_stitch_tie_prefers_outturn(make_row):
     f = make_row("x.y", "2024-25", 1.0, status="forecast", publication_date="2026-01-01")
     o = make_row("x.y", "2024-25", 2.0, status="outturn", publication_date="2026-01-01")

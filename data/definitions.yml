@@ -26,7 +26,7 @@
   excludes: []
   source_id: dwp_benefits
   series_ids: [dwp_benefits.total_uk_welfare]
-  notes: "GB welfare is a separate tab; the parser records which geography each series uses."
+  notes: "GB welfare is a separate tab; the parser records which geography each series uses. From the Autumn 2026 edition the line DWP Social Security (GB) excludes spending covered by DEL; that spending is shown on its own line (expenditure covered by Departmental Expenditure Limit), and the total is the DWP tab's Total, wider welfare, so it is continuous with earlier editions. The tab's narrower main total is dwp_benefits.uk_welfare.total_core."
 
 - id: cofog_social_protection
   label: COFOG social protection (function 10)

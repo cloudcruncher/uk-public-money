@@ -1,5 +1,5 @@
 Trimmed fixture: real cell values copied at their ORIGINAL sheet and A1 addresses, converted ods -> xlsx.
-Fetched 2026-10-15. Licence: Open Government Licence v3.0 (gov.uk). Last updated 2026-11-20 (re-trimmed from the 2026-11-20 file; the 2026-09-22 edition was replaced in place).
+Originally fetched 2026-10-15; re-fetched and re-trimmed in Nov-Dec 2026 for the 2026-11-20 edition. Licence: Open Government Licence v3.0 (gov.uk). Last updated 2026-11-20 (re-trimmed from the 2026-11-20 file; the 2026-09-22 edition was replaced in place).
 
 NS_Table.trimmed.xlsx  (sheet Receipts_Annually rows 1-6 and 15-26, i.e. 2014-15..2025-26, all columns)
   sha256 75d90d5948d41ac957ff78ab429aba9060e6e680cf26b78756c28acb7c10ddb0
