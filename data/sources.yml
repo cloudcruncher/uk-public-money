@@ -104,12 +104,12 @@
   user_agent: null
   files:
     - key: hmrc_ns_table
-      edition: HMRC receipts, updated 2026-09-22
-      publication_date: 2026-09-22
-      file_url: https://assets.publishing.service.gov.uk/media/6aa923f20420ac660805f7f2/NS_Table.ods
+      edition: HMRC receipts, updated 2026-11-20
+      publication_date: 2026-11-20
+      file_url: https://assets.publishing.service.gov.uk/media/6af706889be17c68c69ca800/NS_Table.ods
       landing_url: https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk
       format: ods
-      sha256: 2cadbec4c57e8626dae26c9f46975375eb2d0c07e40a94070a3c6ccc64403cab
+      sha256: 485a2fef86fbdc1339547253e401029e49a9cae781210affdebd1fa87caddc22
       role: receipts_annually
 
 - id: hmrc_income_tax
@@ -171,6 +171,14 @@
       format: xlsx
       sha256: 11a591e4a2144ed6a686be6a9ded4e5d5b3b8d4887bd57c1ff0632bd251009de
       role: outturn_and_forecast
+    - key: dwp_autumn_2026
+      edition: DWP Autumn Forecast 2026
+      publication_date: 2026-11-24   # landing page last-updated date; the page gives no per-file date
+      file_url: https://assets.publishing.service.gov.uk/media/6b00617707e86cba56db9779/Benefit-Expenditure-and-Caseloads-Tables-Autumn-2026..xlsx
+      landing_url: https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026
+      format: xlsx
+      sha256: ff10851324fb1d60924af4cf5e5902900a75473bfb4300e08c1350ec4fa8e979
+      role: outturn_and_forecast
 
 # --- Layman framing and new sources (docs/design/layman-and-sources.md; verification: docs/sources/new-sources.md) ---
 
@@ -226,12 +234,20 @@
   licence: OGL-UK-3.0
   licence_evidence: "gov.uk footer: 'All content is available under the Open Government Licence v3.0, except where otherwise stated' (checked 2026-10-15)"
   cadence: monthly
-  coverage: {from: 2025-09, to: 2026-08, note: "Cabinet Office core; amounts as published, VAT basis unverified"}
+  coverage: {from: 2025-10, to: 2026-09, note: "Cabinet Office core; amounts as published, VAT basis unverified"}
   verdict: USABLE
   enabled: true
   fixture_dir: tests/fixtures/cabinet_office
   user_agent: null
   files:
+    - key: co_2026_09
+      edition: "2026-09"
+      publication_date: 2026-10-27   # page last-updated date; the content API gives no per-file date
+      file_url: https://assets.publishing.service.gov.uk/media/6ad9f2ba9223b6191dab32d8/Expenditure_Over_25000_-Sep_2026__Cabinet_Office_Core.csv
+      landing_url: https://www.gov.uk/government/publications/cabinet-office-spend-data
+      format: csv
+      sha256: 63b1d625d1d69690922acd3e697762a2e9dbf9db2a75c72678bda22b026caf29
+      role: monthly_spend
     - key: co_2026_08
       edition: "2026-08"
       publication_date: 2026-09-24   # page last-updated date; the content API gives no per-file date
@@ -320,15 +336,7 @@
       format: csv
       sha256: 37b8277b11f45f9e709ce477161759bb0d5586f5579bb584ba85690763d97192
       role: monthly_spend
-    - key: co_2025_09
-      edition: "2025-09"
-      publication_date: 2026-09-24   # page last-updated date; the content API gives no per-file date
-      file_url: https://assets.publishing.service.gov.uk/media/69009a5a84b816d72cb9aa48/Expenditure_Over_25000_-_September_2025__Cabinet_Office_Core___1___2_.csv
-      landing_url: https://www.gov.uk/government/publications/cabinet-office-spend-data
-      format: csv
-      sha256: 587b8fcba37848d8cb4081d8cfb0af1872cca67bdd0d8d68604a2a0940b5555b
-      role: monthly_spend
-  notes: "publication_date is the page's last-updated date (2026-09-24) for every file: the gov.uk content API gives no per-file date. VAT basis is not stated in the files."
+  notes: "publication_date is the page's last-updated date (2026-09-24 for Oct 2025 to Aug 2026, 2026-10-27 for Sep 2026): the gov.uk content API gives no per-file date. VAT basis is not stated in the files."
 
 # --- Wave 2 sources (verification: docs/sources/new-sources-2-ons.md, new-sources-2-pub.md) ---
 
@@ -345,13 +353,13 @@
   fixture_dir: tests/fixtures/ons2
   user_agent: "Mozilla/5.0 (compatible; ukpm/0.1)"
   files:
-    - key: ons_psf_aug2026
-      edition: ONS Public sector finances, August 2026
-      publication_date: 2026-09-22   # cover sheet: 'published at 7.00am 22 September 2026'
+    - key: ons_psf_oct2026
+      edition: ONS Public sector finances, October 2026
+      publication_date: 2026-11-20   # cover sheet: 'published at 7.00am 20 November 2026'
       file_url: https://www.ons.gov.uk/file?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/datasets/publicsectorfinancesappendixatables110/current/publicsectorfinancessummarytablesappendixafinal.xlsx
       landing_url: https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/datasets/publicsectorfinancesappendixatables110
       format: xlsx
-      sha256: 4cc5dded99d4bf06b8df9c3d9ef4e09a903c96208ba54626e6db507a07129b7e
+      sha256: 5d78b822c6a609f889770938f3675279a4afbaceac500535f490d3b68c030b7e
       role: appendix_a_tables
   notes: "Verified 2026-10-15 by following bulletin -> dataset page -> file (docs/sources/new-sources-2-ons.md). The dataset is re-issued monthly and restates history; the release month is the vintage. Replaces the earlier UNUSABLE verdict. URL stability: ONS replaces /current/ in place and only moves a release to /current/previous/vNNN after the next one (checked 2026-10-16: v143, dated 2026-09-22, returned a different sha256 from this pin, so no versioned URL matches this vintage). If the fetch reports a sha256 mismatch, use landing_url to find the new release, re-verify and update; CI restores the pinned file from the raw-cache GitHub release (asset ons_psf__<sha256>.xlsx) before fetching, so once cached the pin survives ONS replacing it; offline builds use the committed fixture."
 
@@ -656,29 +664,29 @@
 
 - id: home_office_asylum
   publisher: Home Office
-  dataset: Immigration system statistics, year ending June 2026 (asylum summary tables, Asy_00a)
+  dataset: Immigration system statistics, year ending September 2026 (asylum summary tables, Asy_00a)
   landing_url: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
   licence: OGL-UK-3.0
   licence_evidence: "gov.uk standard line: Open Government Licence v3.0 (docs/sources/new-sources-3-immigration.md section 4.1; the scout marked it UNVERIFIED on the dataset page itself)."
-  cadence: quarterly (next 2026-11-26)
-  coverage: {from: 2015, to: 2025, note: "CALENDAR years; the 'year ending June' columns are not parsed. Counts of people only"}
+  cadence: quarterly (next 2027-02-25)
+  coverage: {from: 2015, to: 2025, note: "CALENDAR years; the 'year ending September' columns are not parsed. Counts of people only"}
   verdict: USABLE
   verdict_reason: "Counts only: no pounds, tax or benefits. Restated each quarter."
   enabled: true
   fixture_dir: tests/fixtures/home_office_asylum
   user_agent: "Mozilla/5.0 (compatible; ukpm/0.1)"
   files:
-    - key: ho_asylum_summary_jun_2026
-      edition: Home Office asylum summary tables, year ending June 2026
-      publication_date: 2026-08-27
-      file_url: https://assets.publishing.service.gov.uk/media/6a85c315b0504df9f2c89800/asylum-summary-jun-2026-tables.ods
+    - key: ho_asylum_summary_sep_2026
+      edition: Home Office asylum summary tables, year ending September 2026
+      publication_date: 2026-11-26
+      file_url: https://assets.publishing.service.gov.uk/media/6afd7ccf2ee8ec8187b5700c/asylum-summary-sep-2026-tables.ods
       landing_url: https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables
       format: ods
-      sha256: f935782ab90190deb04a1a86f7b6ba7515f32e238c14b96c55993f4793096d14
+      sha256: 7dc6655d5f546c221f4f7910a84ffecc3a3dc4f9e3447adfcbe48e24450172f6
       role: asylum_summary
   gaps:
     - {series: "home_office_asylum.support_hotels", years: ["2015", "2016", "2017", "2018", "2019", "2020", "2021"], reason: "the Home Office table has no hotel figure for these years (cells marked not applicable or not collected)"}
-  notes: "Only sheet Asy_00a, calendar years 2015 onward (hotel counts exist from 2022; earlier cells are z/: and give no value). The two 'Year ending June' columns (latest: June 2026) are not parsed because they use a different period basis. The sha256 changes each quarter."
+  notes: "Only sheet Asy_00a, calendar years 2015 onward (hotel counts exist from 2022; earlier cells are z/: and give no value). The two 'Year ending September' columns (latest: September 2026) are not parsed because they use a different period basis. The sha256 changes each quarter."
 
 - id: scotland_gers
   publisher: Scottish Government

@@ -1,10 +1,10 @@
-"""Home Office immigration system statistics, asylum summary tables, YE June 2026 (ods), sheet
+"""Home Office immigration system statistics, asylum summary tables, YE September 2026 (ods), sheet
 ``Asy_00a`` ("Asylum claims, initial decisions, awaiting an initial decision, appeals, support
 and returns, by date of event").
 
 Counts of people. Header: the row whose first cell reads ``Date / As at the end of...``; the
 calendar-year columns are found by text (a bare four-digit year, 2015 onward). The two
-``Year ending June`` columns and the change columns are not parsed (a different period basis;
+``Year ending September`` columns and the change columns are not parsed (a different period basis;
 documented as a gap). Row labels are matched by text and each must occur exactly once. Cells
 that hold ``z`` (not applicable) or ``:`` (not available) give no row.
 
@@ -57,7 +57,7 @@ SERIES = {
         "period_type": "calendar_year",
         "monetary": False,
         "description": f"Home Office immigration system statistics, table Asy_00a: {title}, "
-        f"{how}. Counts of people, not pounds. Calendar years; the 'year ending June' columns "
+        f"{how}. Counts of people, not pounds. Calendar years; the 'year ending September' columns "
         "are not included here. Figures are restated each quarter.",
     }
     for slug, title, how in _LINES.values()

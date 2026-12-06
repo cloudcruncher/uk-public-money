@@ -1,4 +1,4 @@
-"""DWP benefit expenditure and caseload tables, Spring Forecast 2026 (xlsx).
+"""DWP benefit expenditure and caseload tables, Autumn Forecast 2026 (xlsx; Spring 2026 also read).
 
 Sheets used:
 - `Table 1a` (expenditure by benefit, GBP million, nominal terms). Geography is Great Britain
@@ -14,7 +14,7 @@ Sheets used:
   caseloads". Caseloads overlap (a person can claim several benefits), so there is NO total
   caseload and none may be computed. `BENEFIT_PAIRS` pairs 16 Table 1a spend series with a
   Table 1c caseload series for the per-benefit pages.
-Sheets skipped: Contents, Notes, GB welfare (GB view of the same lines), Benefit summary table,
+Sheets skipped: Contents, Notes, GB welfare (GB view of the same lines), DWP Benefit Summary,
 Table 1b (real terms, deflator-dependent), Tables 2a to 4 (breakdowns, not in the first slice),
 Non-DWP Welfare, and the per-benefit sheets.
 
@@ -41,7 +41,14 @@ T1C_ANCHOR = "Table 1c: Caseloads by benefit,"
 T1C_STOP = "* summing the rows of caseloads"
 UKW = "UK welfare "
 UKW_START = "united kingdom welfare spending, \n£ billion, nominal terms"
-UKW_STOP = "united kingdom welfare spending including"
+# Block headings on the "UK welfare " tab. The nominal block ends at the next heading, except that
+# Autumn 2026 follows it with a "wider welfare" block (Cost of Living payments, spending covered by
+# DEL, benefits funded by local authorities, and `Total, wider welfare`) that is parsed too. The
+# wider total equals Spring's `Total`, so it keeps the id total_uk_welfare; Autumn's narrower main
+# `Total` becomes uk_welfare.total_core. Spring's block after the main one is "...including Cost
+# of Living payments" and is not parsed. Real-terms and later blocks are never parsed.
+UKW_HEADING = "united kingdom welfare spending"
+UKW_WIDER = "united kingdom welfare spending, wider welfare"
 FIRST_YEAR = "2015-16"
 _FY = re.compile(r"^\d{4}/\d{2}$")
 
@@ -74,7 +81,7 @@ SERIES = {
     },
 }
 
-# Verbatim sentences from the workbook's Notes sheet (Spring Forecast 2026).
+# Verbatim sentences from the workbook's Notes sheet (same in Spring and Autumn Forecast 2026).
 _N_ROUND = (
     "Caseloads stated in these tables are rounded to the nearest 1,000, as such totals may not "
     "sum due to this rounding."
@@ -115,8 +122,8 @@ def _pair(slug, name, spend, caseload, basis, extra=(), note=None):
     }
 
 
-# Verified against the Spring Forecast 2026 original. Denominator rule: "of which in payment" when
-# Table 1c publishes it, otherwise the top-line row.
+# Verified against the Autumn Forecast 2026 original (same pairs as Spring). Denominator rule:
+# "of which in payment" when Table 1c publishes it, otherwise the top-line row.
 BENEFIT_PAIRS = [
     _pair(
         "attendance-allowance",
@@ -395,13 +402,31 @@ def _uk_welfare(book, meta: FileMeta) -> list[Row]:
     out: list[Row] = []
     seen: set[str] = set()
     parent = ""
-    for r in range(start + 1, len(grid)):
+    labels = [_label(grid, r, lc).casefold() for r in range(len(grid))]
+    wider_at = next(
+        (r for r in range(start + 1, len(grid)) if labels[r].startswith(UKW_WIDER)), None
+    )
+    block_end = next(
+        (
+            r
+            for r in range(start + 1, len(grid))
+            if labels[r].startswith(UKW_HEADING) and r != wider_at
+        ),
+        len(grid),
+    )
+    for r in range(start + 1, block_end):
         lab = _label(grid, r, lc)
         if not lab:
             continue
-        if lab.casefold().startswith(UKW_STOP):
-            break
-        if lab.casefold().startswith("total ("):  # OBR-consistent total: a different definition
+        in_wider = wider_at is not None and r >= wider_at
+        if r == wider_at:
+            parent = ""
+            continue
+        if in_wider and lab.casefold().startswith("total"):
+            slug = "total"
+        elif wider_at is not None and lab.casefold() == "total":
+            slug, parent = "total_core", "total"  # its welfare-cap children keep total.<child>
+        elif lab.casefold().startswith("total ("):  # OBR-consistent total: a different definition
             slug = "total_obr_definition"
         elif lab.casefold().startswith("of which "):
             slug = f"{parent}.{_slug(lab[len('of which ') :])}"

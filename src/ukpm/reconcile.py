@@ -33,6 +33,15 @@ DWP_GB_TOTAL = "dwp_benefits.exp.total_benefit_expenditure"
 DWP_UK_TOTAL = "dwp_benefits.total_uk_welfare"
 DWP_LINE = "dwp_benefits.exp."
 DWP_UK_LINE = "dwp_benefits.uk_welfare."
+DWP_UK_CORE = "dwp_benefits.uk_welfare.total_core"
+# Lines of the "wider welfare" block (Autumn 2026): in total_uk_welfare but not in total_core.
+R7_UK_WIDER_LINES = frozenset(
+    {
+        "cost_of_living_payments",
+        "expenditure_covered_by_departmental_expenditure_limit",
+        "benefits_funded_by_local_authorities",
+    }
+)
 
 EFO_UC = "obr_efo.welfare_cap.universal_credit"
 DWP_UC = "dwp_benefits.exp.universal_credit.within_welfare_cap"
@@ -203,6 +212,27 @@ def stitch(rows: list[Row]) -> tuple[dict[tuple[str, str], Row], list[Row]]:
         chosen[k] = rs[-1]
         superseded.extend(rs[:-1])
     return chosen, superseded
+
+
+def stale_series(rows: list[Row]) -> dict[str, tuple[str, str]]:
+    """Series whose newest row is in an older edition than a newer edition of the same dataset.
+
+    stitch() works per (series, year), so a line a newer edition dropped or renamed would still be
+    served from the old edition. Returns {series_id: (dataset, newest edition that has it)}.
+    """
+    latest: dict[tuple[str, str], str] = {}
+    last: dict[str, Row] = {}
+    for r in rows:
+        k = (r.prov.publisher, r.prov.dataset)
+        latest[k] = max(latest.get(k, ""), r.prov.publication_date)
+        old = last.get(r.series_id)
+        if old is None or r.prov.publication_date > old.prov.publication_date:
+            last[r.series_id] = r
+    return {
+        sid: (r.prov.dataset, r.prov.edition)
+        for sid, r in last.items()
+        if r.prov.publication_date < latest[(r.prov.publisher, r.prov.dataset)]
+    }
 
 
 def _side(series_id: str, value: float, rows: list[Row], pid: PidFn) -> dict[str, Any]:
@@ -651,6 +681,9 @@ def _r7(by: dict[str, list[Row]], pid: PidFn) -> list[dict[str, Any]]:
         and not s[len(DWP_UK_LINE) :].startswith("total")
     )
     check(DWP_UK_TOTAL, top_uk, 0.5 * GBP_M_IN_BN, "uk_welfare_tab_lines")
+    # Autumn 2026 onwards: the main block's own total (without the "wider welfare" lines)
+    core = [s for s in top_uk if s[len(DWP_UK_LINE) :] not in R7_UK_WIDER_LINES]
+    check(DWP_UK_CORE, core, 0.5 * GBP_M_IN_BN, "uk_welfare_core_lines")
     return out or _not_run("DWP totals or benefit lines not available")
 
 

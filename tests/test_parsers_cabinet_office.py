@@ -20,11 +20,11 @@ SHA = "a" * 64
 P = "cabinet_office_spend"
 # month -> (data rows, total) from docs/sources/new-sources.md (scout, to the penny)
 KNOWN = {
-    "2025_09": (499, "112227426.43"),
     "2025_10": (524, "115830260.96"),
     "2026_03": (869, "261904761.53"),
     "2026_05": (562, "282202688.85"),
     "2026_08": (476, "110279506.39"),
+    "2026_09": (564, "129813540.17"),
 }
 ALL = sorted(p.stem[3:] for p in FX.glob("co_*.csv"))
 
@@ -89,7 +89,7 @@ def test_known_rows_and_totals_to_the_penny(mm):
 
 def test_all_months_total_matches_scout_sum():
     total = sum(_one(_scan(m).rows, f"{P}.total.{m}").value for m in ALL)
-    assert round(total, 2) == 1896163621.03
+    assert round(total, 2) == 1913749734.77
 
 
 def test_expense_types_and_suppliers_add_up_to_total():
@@ -102,16 +102,16 @@ def test_expense_types_and_suppliers_add_up_to_total():
 
 
 def test_provenance_complete_and_ranges():
-    rows = _scan("2025_09").rows
+    rows = _scan("2026_09").rows
     assert rows and all(problems(r.prov) == [] for r in rows)
-    t = _one(rows, f"{P}.total.2025_09")
-    assert t.prov.sheet == "CSV" and t.prov.cell_or_range == "I2:I500"
+    t = _one(rows, f"{P}.total.2026_09")
+    assert t.prov.sheet == "CSV" and t.prov.cell_or_range == "I2:I565"
     assert t.prov.file_sha256 == SHA and t.prov.status == "outturn"
-    assert t.prov.vintage == "Cabinet Office spend over £25,000, September 2025"
-    assert _one(rows, f"{P}.transactions.2025_09").prov.cell_or_range == "A2:A500"
+    assert t.prov.vintage == "Cabinet Office spend over £25,000, September 2026"
+    assert _one(rows, f"{P}.transactions.2026_09").prov.cell_or_range == "A2:A565"
     sub = [r for r in rows if r.series_id.startswith(f"{P}.expense_type.")]
     assert sub and all(
-        r.prov.cell_or_range.startswith("I2:I500 where E=") and label_ok(r) for r in sub
+        r.prov.cell_or_range.startswith("I2:I565 where E=") and label_ok(r) for r in sub
     )
     # ids are unique per record content
     assert len({(r.series_id, r.prov.cell_or_range) for r in rows}) == len(rows)
@@ -123,16 +123,16 @@ def label_ok(r) -> bool:
 
 
 def test_label_of_and_quote_doubling():
-    rows = _scan("2025_09").rows
-    assert co.label_of(_one(rows, f"{P}.total.2025_09")) is None
-    assert co.label_of(_one(rows, f"{P}.transactions.2025_09")) is None
+    rows = _scan("2026_09").rows
+    assert co.label_of(_one(rows, f"{P}.total.2026_09")) is None
+    assert co.label_of(_one(rows, f"{P}.transactions.2026_09")) is None
     assert co._filter("G", 'A "B" Ltd') == ' where G="A ""B"" Ltd"'
 
 
 def test_fiscal_year_mapping():
     assert _one(_scan("2026_03").rows, f"{P}.total.2026_03").fiscal_year == "2025-26"
     assert _one(_scan("2026_04").rows, f"{P}.total.2026_04").fiscal_year == "2026-27"
-    assert _one(_scan("2025_09").rows, f"{P}.total.2025_09").fiscal_year == "2025-26"
+    assert _one(_scan("2026_09").rows, f"{P}.total.2026_09").fiscal_year == "2026-27"
 
 
 def test_blank_and_placeholder_rows_are_reported_not_silent():
@@ -142,7 +142,7 @@ def test_blank_and_placeholder_rows_are_reported_not_silent():
     may = _scan("2026_05")
     assert [(s.row, s.reason) for s in may.skipped] == [(149, "placeholder")]
     assert may.transactions == 562
-    assert _scan("2025_09").skipped == []
+    assert _scan("2026_09").skipped == []
 
 
 def test_no_personal_or_row_level_fields():
@@ -184,16 +184,16 @@ def test_cp1252_and_utf8_sig_decode(tmp_path):
     a = _csv(tmp_path, (HEAD + line).encode("cp1252"), "a.csv")
     b = _csv(tmp_path, (HEAD + line).encode("utf-8-sig"), "b.csv")
     for p in (a, b):
-        rows = co.parse(p, _meta("2025_09", p))
-        assert _one(rows, f"{P}.supplier.2025_09.atkinsr_alis").value == 1000.5
-        assert co.label_of(_one(rows, f"{P}.supplier.2025_09.atkinsr_alis")) == "AtkinsRéalis"
+        rows = co.parse(p, _meta("2026_09", p))
+        assert _one(rows, f"{P}.supplier.2026_09.atkinsr_alis").value == 1000.5
+        assert co.label_of(_one(rows, f"{P}.supplier.2026_09.atkinsr_alis")) == "AtkinsRéalis"
 
 
 def test_bad_amount_raises_with_row_number(tmp_path):
     body = HEAD + "1,CAB,CO,01-Sep-25,Prof,A,S,1,10.00\r\n2,CAB,CO,01-Sep-25,Prof,A,S,2,n/a\r\n"
     p = _csv(tmp_path, body.encode())
     with pytest.raises(LayoutError, match="row 3"):
-        co.parse(p, _meta("2025_09", p))
+        co.parse(p, _meta("2026_09", p))
 
 
 def test_negative_amounts_and_slug_collisions(tmp_path):
@@ -204,11 +204,11 @@ def test_negative_amounts_and_slug_collisions(tmp_path):
         + '3,CAB,CO,01-Sep-25,Prof,A,"Say ""hi"" Co",3,"-5.00"\r\n'
     )
     p = _csv(tmp_path, body.encode())
-    rows = co.parse(p, _meta("2025_09", p))
-    assert _one(rows, f"{P}.total.2025_09").value == 55.0
-    assert _one(rows, f"{P}.supplier.2025_09.acme_ltd").value == 100.0
-    assert _one(rows, f"{P}.supplier.2025_09.acme_ltd_2").value == -40.0
-    r = _one(rows, f"{P}.supplier.2025_09.say_hi_co")
+    rows = co.parse(p, _meta("2026_09", p))
+    assert _one(rows, f"{P}.total.2026_09").value == 55.0
+    assert _one(rows, f"{P}.supplier.2026_09.acme_ltd").value == 100.0
+    assert _one(rows, f"{P}.supplier.2026_09.acme_ltd_2").value == -40.0
+    r = _one(rows, f"{P}.supplier.2026_09.say_hi_co")
     assert r.prov.cell_or_range == 'I2:I4 where G="Say ""hi"" Co"'
     assert co.label_of(r) == 'Say "hi" Co'
 
@@ -220,19 +220,19 @@ def test_header_variants_and_column_order(tmp_path):
         "CAB,1,CO,01-Sep-25,Prof,A,S,1,7.00\r\n"
     )
     p = _csv(tmp_path, body.encode())
-    rows = co.parse(p, _meta("2025_09", p))
-    t = _one(rows, f"{P}.total.2025_09")
+    rows = co.parse(p, _meta("2026_09", p))
+    t = _one(rows, f"{P}.total.2026_09")
     assert t.value == 7.0 and t.prov.cell_or_range == "I2:I2"
-    assert _one(rows, f"{P}.transactions.2025_09").prov.cell_or_range == "B2:B2"
+    assert _one(rows, f"{P}.transactions.2026_09").prov.cell_or_range == "B2:B2"
 
 
 def test_missing_header_and_bad_encoding_and_edition(tmp_path):
     p = _csv(tmp_path, b"Ref,Entity,Amount\r\n1,CO,5\r\n")
     with pytest.raises(LayoutError):
-        co.parse(p, _meta("2025_09", p))
+        co.parse(p, _meta("2026_09", p))
     p = _csv(tmp_path, HEAD.encode() + b"1,CAB,CO,d,Prof,A,S\x81,1,5\r\n")
     with pytest.raises(LayoutError):
-        co.parse(p, _meta("2025_09", p))
+        co.parse(p, _meta("2026_09", p))
     p = _csv(tmp_path, (HEAD + "1,CAB,CO,d,Prof,A,S,1,5\r\n").encode())
     with pytest.raises(LayoutError):
-        co.parse(p, _meta("2025_09", p, edition="September 2025"))
+        co.parse(p, _meta("2026_09", p, edition="September 2026"))

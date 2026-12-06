@@ -22,6 +22,7 @@ PATHS = {
     "hmrc_table_2_5a": FX / "revenue/Table_2.5a.trimmed.xlsx",
     "hmrc_table_2_1": FX / "revenue/Table_2.1.trimmed.xlsx",
     "dwp_spring_2026": FX / "dwp/spring_forecast_2026.trimmed.xlsx",
+    "dwp_autumn_2026": FX / "dwp/autumn_forecast_2026.trimmed.xlsx",
 }
 
 
@@ -61,9 +62,14 @@ def itax():
     )
 
 
+@pytest.fixture(scope="module", params=["dwp_spring_2026", "dwp_autumn_2026"])
+def dwp_edition(request):
+    return request.param, _parse(dwp_benefits, "dwp_benefits", [request.param])
+
+
 @pytest.fixture(scope="module")
 def dwp():
-    return _parse(dwp_benefits, "dwp_benefits", ["dwp_spring_2026"])
+    return _parse(dwp_benefits, "dwp_benefits", ["dwp_autumn_2026"])
 
 
 def _one(rows, series, fy):
@@ -321,30 +327,66 @@ def test_itax_no_estimate_text_gives_no_row(tmp_path, itax):
 DWP_YEARS = {"2015-16", "2023-24", "2025-26", "2026-27"}
 
 
-def test_dwp_every_row_matches_its_recorded_cell(dwp):
-    _check_all(dwp, lambda r: PATHS["dwp_spring_2026"])
-    assert {r.fiscal_year for r in dwp} == DWP_YEARS
-    assert {r.prov.sheet for r in dwp} == {"Table 1a", "Table 1c", "UK welfare "}
+def test_dwp_every_row_matches_its_recorded_cell(dwp_edition):
+    key, rows = dwp_edition
+    _check_all(rows, lambda r: PATHS[key])
+    assert {r.fiscal_year for r in rows} == DWP_YEARS
+    assert {r.prov.sheet for r in rows} == {"Table 1a", "Table 1c", "UK welfare "}
 
 
 GB_TOTAL = {
-    "2015-16": (171893.0377999211, "BS80", "outturn"),
-    "2023-24": (267872.0435623201, "CA80", "outturn"),
-    "2025-26": (309057.7726397607, "CC80", "forecast"),
-    "2026-27": (328980.6918059892, "CD80", "forecast"),
+    "dwp_spring_2026": {
+        "2015-16": (171893.0377999211, "BS80", "outturn"),
+        "2023-24": (267872.0435623201, "CA80", "outturn"),
+        "2025-26": (309057.7726397607, "CC80", "forecast"),
+        "2026-27": (328980.6918059892, "CD80", "forecast"),
+    },
+    "dwp_autumn_2026": {
+        "2015-16": (171893.0377999211, "BS80", "outturn"),
+        "2023-24": (268184.7180293809, "CA80", "outturn"),
+        "2025-26": (310599.7687488848, "CC80", "outturn"),
+        "2026-27": (328638.2829862477, "CD80", "forecast"),
+    },
 }
+# total_uk_welfare is the widest total: Spring "Total", Autumn "Total, wider welfare".
 UK_TOTAL = {
-    "2015-16": (217.9441869480611, "X19", "outturn"),
-    "2023-24": (286.963922252727, "AF19", "outturn"),
-    "2025-26": (333.7771016251841, "AH19", "forecast"),
-    "2026-27": (354.1515973880565, "AI19", "forecast"),
+    "dwp_spring_2026": {
+        "2015-16": (217.9441869480611, "X19", "outturn"),
+        "2023-24": (286.963922252727, "AF19", "outturn"),
+        "2025-26": (333.7771016251841, "AH19", "forecast"),
+        "2026-27": (354.1515973880565, "AI19", "forecast"),
+    },
+    "dwp_autumn_2026": {
+        "2015-16": (217.9441869480611, "X25", "outturn"),
+        "2023-24": (297.6913880348209, "AF25", "outturn"),
+        "2025-26": (335.0893177918348, "AH25", "outturn"),
+        "2026-27": (354.0422117642114, "AI25", "forecast"),
+    },
+}
+UK_CORE = {
+    "2015-16": (216.8659248963911, "X17", "outturn"),
+    "2023-24": (285.2586172829284, "AF17", "outturn"),
+    "2025-26": (333.776781585161, "AH17", "outturn"),
+    "2026-27": (352.6646950340872, "AI17", "forecast"),
+}
+UK_WIDER = {  # Autumn wider-welfare block, 2015-16 and 2026-27
+    "cost_of_living_payments": {"2015-16": (0.0, "X22"), "2026-27": (-0.0022554384, "AI22")},
+    "expenditure_covered_by_departmental_expenditure_limit": {
+        "2015-16": (0.4074298846700001, "X23"),
+        "2026-27": (0.4337142172952757, "AI23"),
+    },
+    "benefits_funded_by_local_authorities": {
+        "2015-16": (0.6708321669999993, "X24"),
+        "2026-27": (0.9460579512289314, "AI24"),
+    },
 }
 
 
 @pytest.mark.parametrize("fy", sorted(DWP_YEARS))
-def test_dwp_totals_per_year(dwp, fy):
-    v, cell, st = GB_TOTAL[fy]
-    r = _one(dwp, "dwp_benefits.exp.total_benefit_expenditure", fy)
+def test_dwp_totals_per_year(dwp_edition, fy):
+    key, rows = dwp_edition
+    v, cell, st = GB_TOTAL[key][fy]
+    r = _one(rows, "dwp_benefits.exp.total_benefit_expenditure", fy)
     assert (r.value, r.prov.cell_or_range, r.prov.status, r.unit, r.geography, r.prov.sheet) == (
         v,
         cell,
@@ -353,8 +395,8 @@ def test_dwp_totals_per_year(dwp, fy):
         "GB",
         "Table 1a",
     )
-    v, cell, st = UK_TOTAL[fy]
-    r = _one(dwp, "dwp_benefits.total_uk_welfare", fy)
+    v, cell, st = UK_TOTAL[key][fy]
+    r = _one(rows, "dwp_benefits.total_uk_welfare", fy)
     assert (r.value, r.prov.cell_or_range, r.prov.status, r.unit, r.geography, r.prov.sheet) == (
         v,
         cell,
@@ -363,12 +405,51 @@ def test_dwp_totals_per_year(dwp, fy):
         "UK",
         "UK welfare ",
     )
-    assert _wb(PATHS["dwp_spring_2026"])["UK welfare "][cell].value == v
+    assert _wb(PATHS[key])["UK welfare "][cell].value == v
+
+
+@pytest.mark.parametrize("fy", sorted(DWP_YEARS))
+def test_dwp_autumn_core_total_is_kept_apart_from_the_wider_total(dwp, fy):
+    v, cell, st = UK_CORE[fy]
+    r = _one(dwp, "dwp_benefits.uk_welfare.total_core", fy)
+    assert (r.value, r.prov.cell_or_range, r.prov.status, r.unit) == (v, cell, st, "gbp_bn")
+    wider = _one(dwp, "dwp_benefits.total_uk_welfare", fy)
+    # wider total = core total + the three wider-welfare lines
+    parts = sum(_one(dwp, f"dwp_benefits.uk_welfare.{slug}", fy).value for slug in UK_WIDER)
+    assert wider.value == pytest.approx(r.value + parts, abs=1e-6)
+
+
+def test_dwp_autumn_wider_block_lines_are_mapped(dwp):
+    for slug, years in UK_WIDER.items():
+        for fy, (v, cell) in years.items():
+            r = _one(dwp, f"dwp_benefits.uk_welfare.{slug}", fy)
+            assert (r.value, r.prov.cell_or_range, r.prov.sheet) == (v, cell, "UK welfare ")
+            assert _wb(PATHS["dwp_autumn_2026"])["UK welfare "][cell].value == v
+    # welfare-cap children of the main-block total keep their ids
+    ids = {r.series_id for r in dwp}
+    assert "dwp_benefits.uk_welfare.total.within_the_welfare_cap" in ids
+    assert "dwp_benefits.uk_welfare.total.outside_the_welfare_cap" in ids
+
+
+def test_dwp_real_terms_block_is_not_emitted(dwp):
+    ws = _wb(PATHS["dwp_autumn_2026"])["UK welfare "]
+    real = next(
+        c.row
+        for row in ws.iter_rows()
+        for c in row
+        if isinstance(c.value, str) and "real terms" in c.value.lower()
+    )
+    assert real > 25
+    assert not [r for r in dwp if r.prov.sheet == "UK welfare " and _row_of(r) >= real]
+
+
+def _row_of(r):
+    return int("".join(ch for ch in r.prov.cell_or_range if ch.isdigit()))
 
 
 def test_dwp_status_comes_from_sheet_not_from_year(dwp):
-    # 2025-26 is labelled Forecast in the Spring 2026 file.
-    assert {r.prov.status for r in dwp if r.fiscal_year == "2025-26"} == {"forecast"}
+    # 2025-26 is labelled Outturn in the Autumn 2026 file (it was Forecast in Spring 2026).
+    assert {r.prov.status for r in dwp if r.fiscal_year == "2025-26"} == {"outturn"}
     assert {r.prov.status for r in dwp if r.fiscal_year in ("2015-16", "2023-24")} == {"outturn"}
 
 
@@ -387,12 +468,12 @@ def test_dwp_layout_errors(tmp_path):
 
         return f
 
-    p = _edit(tmp_path, "dwp_spring_2026", rn("Table 1a"))
+    p = _edit(tmp_path, "dwp_autumn_2026", rn("Table 1a"))
     with pytest.raises(LayoutError, match="Table 1a"):
-        dwp_benefits.parse(p, _meta("dwp_benefits", "dwp_spring_2026", p))
-    p = _edit(tmp_path, "dwp_spring_2026", rn("UK welfare "))
+        dwp_benefits.parse(p, _meta("dwp_benefits", "dwp_autumn_2026", p))
+    p = _edit(tmp_path, "dwp_autumn_2026", rn("UK welfare "))
     with pytest.raises(LayoutError, match="UK welfare"):
-        dwp_benefits.parse(p, _meta("dwp_benefits", "dwp_spring_2026", p))
+        dwp_benefits.parse(p, _meta("dwp_benefits", "dwp_autumn_2026", p))
 
 
 def test_dwp_missing_status_label_raises(tmp_path):
@@ -408,6 +489,6 @@ def test_dwp_missing_status_label_raises(tmp_path):
             if c.value in ("Outturn", "Forecast"):
                 c.value = "TBC"
 
-    p = _edit(tmp_path, "dwp_spring_2026", f)
+    p = _edit(tmp_path, "dwp_autumn_2026", f)
     with pytest.raises(LayoutError, match="status"):
-        dwp_benefits.parse(p, _meta("dwp_benefits", "dwp_spring_2026", p))
+        dwp_benefits.parse(p, _meta("dwp_benefits", "dwp_autumn_2026", p))

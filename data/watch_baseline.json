@@ -207,6 +207,7 @@
   "https://assets.publishing.service.gov.uk/media/6a69c721f23ff62c51c1a7eb/Expenditure_Over_25000_-June_2026__Cabinet_Office_Core.csv",
   "https://assets.publishing.service.gov.uk/media/6a842891c9205b515d421e07/Expenditure_Over_25000_-July_2026__Cabinet_Office_Core.csv",
   "https://assets.publishing.service.gov.uk/media/6aad022a44ec1aa417346c6d/Expenditure_Over_25000_-Aug_2026__Cabinet_Office_Core__1_.csv",
+  "https://assets.publishing.service.gov.uk/media/6ad9f2ba9223b6191dab32d8/Expenditure_Over_25000_-Sep_2026__Cabinet_Office_Core.csv",
   "https://www.gov.uk/csv-preview/5a73232ee5274a7f99028657/_25K-Transparency_Data_-_2017-18_NOVEMBER_17_-_csv__1_.csv",
   "https://www.gov.uk/csv-preview/5a747d12e5274a7f99028936/25k_transparency_data_july_2016.csv",
   "https://www.gov.uk/csv-preview/5a749d5140f0b61938c7ee3f/March_2014__25k_Transparency_Data.csv",
@@ -412,11 +413,22 @@
   "https://www.gov.uk/csv-preview/6a3919a225c5199bda1178e2/Expenditure_Over_25000_-May_2026__Cabinet_Office_Core.csv",
   "https://www.gov.uk/csv-preview/6a69c721f23ff62c51c1a7eb/Expenditure_Over_25000_-June_2026__Cabinet_Office_Core.csv",
   "https://www.gov.uk/csv-preview/6a842891c9205b515d421e07/Expenditure_Over_25000_-July_2026__Cabinet_Office_Core.csv",
-  "https://www.gov.uk/csv-preview/6aad022a44ec1aa417346c6d/Expenditure_Over_25000_-Aug_2026__Cabinet_Office_Core__1_.csv"
+  "https://www.gov.uk/csv-preview/6aad022a44ec1aa417346c6d/Expenditure_Over_25000_-Aug_2026__Cabinet_Office_Core__1_.csv",
+  "https://www.gov.uk/csv-preview/6ad9f2ba9223b6191dab32d8/Expenditure_Over_25000_-Sep_2026__Cabinet_Office_Core.csv"
  ],
  "dwp_benefits": [
   "https://assets.publishing.service.gov.uk/media/69dcdc56d3e08b8871b66628/outturn-and-forecast-tables-spring-forecast-2026.ods",
-  "https://assets.publishing.service.gov.uk/media/69dcdc8c6b695d635c34dcc4/outturn-and-forecast-tables-spring-forecast-2026.xlsx"
+  "https://assets.publishing.service.gov.uk/media/69dcdc8c6b695d635c34dcc4/outturn-and-forecast-tables-spring-forecast-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6b00617707e86cba56db9779/Benefit-Expenditure-and-Caseloads-Tables-Autumn-2026..xlsx",
+  "https://assets.publishing.service.gov.uk/media/6b0061d507e86cba56db977a/Benefit-Expenditure-and-Caseloads-Tables-Autumn-2026..ods",
+  "https://assets.publishing.service.gov.uk/media/6b0063dca27065ce64b24613/Benefit-expenditure-by-Parliamentary-Constituency-2025-26..ods",
+  "https://assets.publishing.service.gov.uk/media/6b0064fea27065ce64b24614/PIP-expenditure-by-primary-medical-condition-2025-26..ods",
+  "https://assets.publishing.service.gov.uk/media/6b00656513d2d60fe05e3c2e/DLA-expenditure-by-primary-medical-condition-2025-26..ods",
+  "https://assets.publishing.service.gov.uk/media/6b0066678b4db97a73db9787/Housing-Benefit-and-Council-Tax-Benefit-Tables-to-2025-26..ods",
+  "https://assets.publishing.service.gov.uk/media/6b0066d913d2d60fe05e3c30/State-Pension-Expenditure-by-Country-2025-2026..ods",
+  "https://assets.publishing.service.gov.uk/media/6b00672260682ffe065e3c26/Protected-payments-inflows-2025-2026.ods",
+  "https://assets.publishing.service.gov.uk/media/6b047525129747e2b52cc29b/Benefit-Expenditure-by-Country-and-Region-2025-26.ods",
+  "https://assets.publishing.service.gov.uk/media/6b04753e5d1e916c09145954/Benefit-expenditure-by-Local-Authority-2025-26.ods"
  ],
  "dwp_uc_status": [
   "https://assets.publishing.service.gov.uk/media/6a7d95409cba0097fdd83268/universal-credit-childcare-element-statistics-may-2026-tables.ods",
@@ -428,11 +440,18 @@
   "https://assets.publishing.service.gov.uk/media/69d4cb4d826d774e7b263e3c/Tables-Statistics-on-International-Development-provisional-UK-ODA-spend-2025.ods",
   "https://assets.publishing.service.gov.uk/media/69d77ee00c6c0aacee394b2b/Statistics-on-International-Development-Provisional-UK-ODA-Spend-2025.pdf"
  ],
- "hmrc_income_tax": [],
+ "hmrc_income_tax": [
+  "https://assets.publishing.service.gov.uk/media/6a54901da6586e258d371cf7/Table_2.5a_-_Historic.ods"
+ ],
  "hmrc_receipts": [
-  "https://assets.publishing.service.gov.uk/media/6aa923f20420ac660805f7f2/NS_Table.ods"
+  "https://assets.publishing.service.gov.uk/media/6aa923f20420ac660805f7f2/NS_Table.ods",
+  "https://assets.publishing.service.gov.uk/media/6af706889be17c68c69ca800/NS_Table.ods"
  ],
  "home_office_ara": [
+  "https://assets.publishing.service.gov.uk/media/66b249b40808eaf43b50de07/2023-24_Home_Office_Annual_Report_and_Accounts.pdf",
+  "https://assets.publishing.service.gov.uk/media/687774877ea20916863637ca/Core_Data_Tables_2024-25_Home_Office.xlsx",
+  "https://assets.publishing.service.gov.uk/media/688c9785a34b939141463e37/HO_ARA_2024-25_Book_WEB_Final_v3+CorrSlip.pdf",
+  "https://assets.publishing.service.gov.uk/media/69821a76f2ea511998158feb/Core_Data_Tables_2023-24_Home_Office_Final.xlsx",
   "https://assets.publishing.service.gov.uk/media/6a5651389e63154454413675/Core_Data_Tables_2026_Home_Office__draft__based_on_ARA_model_shared_29th_June__-_FINAL__FRT_.xlsx",
   "https://assets.publishing.service.gov.uk/media/6a58e9953ae256c99b702f50/36.54_HO_ARA_25-26_WEB.pdf"
  ],
@@ -484,11 +503,55 @@
   "https://assets.publishing.service.gov.uk/media/6a8c119b042872d923842817/eu-settlement-scheme-datasets-jun-2026.xlsx",
   "https://assets.publishing.service.gov.uk/media/6a8c11aadba67049905daa14/eu-settlement-scheme-local-authority-tables-jun-2026.ods",
   "https://assets.publishing.service.gov.uk/media/6a8c11b7042872d923842818/eu-settlement-scheme-quarterly-statistics-tables-jun-2026.ods",
-  "https://assets.publishing.service.gov.uk/media/6a8c11c3a8f84a582b84281a/illegal-entry-routes-to-the-uk-summary-jun-2026-tables.ods"
+  "https://assets.publishing.service.gov.uk/media/6a8c11c3a8f84a582b84281a/illegal-entry-routes-to-the-uk-summary-jun-2026-tables.ods",
+  "https://assets.publishing.service.gov.uk/media/6afd795d2ee8ec8187b57000/age-assessments-detailed-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd797360771543f4a44e55/applications-section-95-support-datasets-dec-2025.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7a37de9fa70eb8b57007/asylum-appeals-lodged-datasets-mar-2023.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7a512ee8ec8187b57007/asylum-claims-awaiting-decision-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7a71f24e0dfc46aa7f73/asylum-claims-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7a892a4ad73f14aa7f75/asylum-seekers-receipt-support-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7ccf2ee8ec8187b5700c/asylum-summary-sep-2026-tables.ods",
+  "https://assets.publishing.service.gov.uk/media/6afd7cfe2a4ad73f14aa7f78/citizenship-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7d332ee8ec8187b5700e/citizenship-summary-sep-2026-tables.ods",
+  "https://assets.publishing.service.gov.uk/media/6afd7d5edf17de35d3a44e5d/education-visas-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7db5df17de35d3a44e5f/entry-clearance-visa-outcomes-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7dd2df17de35d3a44e60/eu-settlement-scheme-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7de6f24e0dfc46aa7f74/eu-settlement-scheme-local-authority-tables-sep-2026.ods",
+  "https://assets.publishing.service.gov.uk/media/6afd7df9df17de35d3a44e61/eu-settlement-scheme-quarterly-statistics-tables-sep-2026.ods",
+  "https://assets.publishing.service.gov.uk/media/6afd7e0e2ee8ec8187b57010/extensions-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7e3160771543f4a44e5c/family-reunion-visa-grants-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7e47f24e0dfc46aa7f75/illegal-entry-routes-to-the-uk-dataset-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7e58df17de35d3a44e62/illegal-entry-routes-to-the-uk-summary-sep-2026-tables.ods",
+  "https://assets.publishing.service.gov.uk/media/6afd7e70de9fa70eb8b5700b/immigration-detention-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7e852a4ad73f14aa7f7e/immigration-detention-summary-sep-2026-tables.ods",
+  "https://assets.publishing.service.gov.uk/media/6afd7ea3df17de35d3a44e63/occupation-soc2020-visas-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7ebade9fa70eb8b5700c/organised-immigration-crime-summary-tables-sep-2026.ods",
+  "https://assets.publishing.service.gov.uk/media/6afd7ed32ee8ec8187b57011/outcome-analysis-asylum-claims-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7ee62ee8ec8187b57012/passenger-arrivals-summary-sep-2026-tables.ods",
+  "https://assets.publishing.service.gov.uk/media/6afd7f26df17de35d3a44e66/resettlement-local-authority-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7f3af24e0dfc46aa7f7a/resettlement-scheme-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7f5160771543f4a44e5f/returns-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7fa1de9fa70eb8b5700d/support-local-authority-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6afd7fb1df17de35d3a44e69/visas-summary-sep-2026-tables.ods",
+  "https://assets.publishing.service.gov.uk/media/6afdf746f24e0dfc46aa804b/electronic-travel-authorisations-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6b0473bf87fd9efe822cc298/extensions-summary-sep-2026-tables.ods",
+  "https://assets.publishing.service.gov.uk/media/6b0473d3992d28898996bcb3/returns-summary-sep-2026-tables.ods",
+  "https://assets.publishing.service.gov.uk/media/6b0473e0129747e2b52cc299/safe-legal-routes-summary-tables-sep-2026.ods",
+  "https://assets.publishing.service.gov.uk/media/6b0473ef5d1e916c09145951/settlement-datasets-sep-2026.xlsx",
+  "https://assets.publishing.service.gov.uk/media/6b06ff961467fac8f01bd6fc/settlement-summary-sep-2026-tables.ods",
+  "https://assets.publishing.service.gov.uk/media/6b08608544b16eb36a9dc01d/asylum-sexual-orientation-jun-2024-tables.ods"
  ],
  "home_office_spend": [
   "https://assets.publishing.service.gov.uk/media/6a5651389e63154454413675/Core_Data_Tables_2026_Home_Office__draft__based_on_ARA_model_shared_29th_June__-_FINAL__FRT_.xlsx",
   "https://assets.publishing.service.gov.uk/media/6a58e9953ae256c99b702f50/36.54_HO_ARA_25-26_WEB.pdf"
+ ],
+ "mhclg_la_outturn": [
+  "https://assets.publishing.service.gov.uk/media/6aa91ca70420ac660805f7d9/RO_2025-26_Table_1a_1b.ods",
+  "https://assets.publishing.service.gov.uk/media/6aa91cf4086ce7c57b81847e/RO_2025-26_Table_2a_2b.ods",
+  "https://assets.publishing.service.gov.uk/media/6aa91d222f29b38884818488/RO_2025-26_Table_3a_3b.ods",
+  "https://assets.publishing.service.gov.uk/media/6aa91d55086ce7c57b81847f/RO_2025-26_Table_4a_4b.ods",
+  "https://assets.publishing.service.gov.uk/media/6aa91d7a0420ac660805f7e4/RO_2025-26_Table_5.ods",
+  "https://assets.publishing.service.gov.uk/media/6aa91d960420ac660805f7e5/RO_2025-26_Table_6.ods"
  ],
  "obr": [],
  "obr_efo": [],
@@ -653,5 +716,6 @@
   "https://assets.publishing.service.gov.uk/media/6a5773c22cbe5d1c179a654b/July_PSS_2026_Annex_G_NHS.xlsx",
   "https://assets.publishing.service.gov.uk/media/6a5773d96d6d5c7e2845c9d8/PESA_2026_CP_Annex_G_Table_R_D.xlsx",
   "https://assets.publishing.service.gov.uk/media/6a608addf869f6a53d0c89ef/PESA_2026_Accessible.pdf"
- ]
+ ],
+ "scotland_gers": []
 }

@@ -43,7 +43,9 @@ CORRECTIONS = Path("data/corrections.yml")
 GLOSSARY = Path("data/glossary.yml")
 WORK = Path("work")
 FIRST_YEAR = "2015-16"
-# Fixtures are trimmed copies of files fetched on this date (see tests/fixtures/*/SOURCE.txt).
+# Nominal retrieval stamp for offline fixture rows: fixtures were fetched on or after this date and
+# some were re-fetched later when editions changed; per-file dates and original sha256 are in
+# tests/fixtures/*/SOURCE.txt.
 FIXTURE_RETRIEVED_AT = "2026-10-15T00:00:00Z"
 LICENCE_URLS = {
     "OGL-UK-3.0": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
@@ -1487,6 +1489,14 @@ def main(argv: list[str] | None = None) -> int:
             continue
         nominal.append(n)
 
+    # A line a newer edition dropped or renamed must not live on from the old edition: drop it.
+    stale = reconcile.stale_series(nominal)
+    for sid_, (dataset, last_ed) in sorted(stale.items()):
+        print(
+            f"warning: dropped {sid_}: only in a superseded edition of {dataset} ({last_ed}); "
+            "a newer edition no longer publishes it"
+        )
+    nominal = [r for r in nominal if r.series_id not in stale]
     chosen, superseded = reconcile.stitch(nominal)
     published = {sid for sid, _ in chosen}
     geography = {r.series_id: r.geography for r in nominal}
