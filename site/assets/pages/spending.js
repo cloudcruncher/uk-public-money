@@ -31,6 +31,14 @@ UKPM.page(async () => {
     return out;
   }
 
+  /* Plain list of what each area covers, in the order shown. */
+  function areaGuide(items) {
+    const rows = items.filter((i) => i.sid && U.AREA_BLURB[String(i.sid).split('.').pop()]);
+    if (!rows.length) return null;
+    return h('details', { class: 'area-guide' }, h('summary', null, 'What is in each area?'),
+      h('dl', null, ...rows.flatMap((i) => [h('dt', null, i.label), h('dd', null, U.AREA_BLURB[String(i.sid).split('.').pop()])])));
+  }
+
   function renderPound() {
     U.clear(poundHost);
     const tot = U.pointFor(total, 'nominal', year);
@@ -65,12 +73,13 @@ UKPM.page(async () => {
       poundHost.appendChild(h('p', { class: 'small' }, 'Why is this less than all government spending in ' + year + ' (',
         U.num(tmeP, { label: 'All government spending, ' + year }),
         ', the figure on the home page for the latest year)? That headline is total managed expenditure. It adds accounting adjustments (',
-        U.num(adjP, { label: 'Accounting adjustments, ' + year }), ') that are not spending on any one service. Interest on government debt is already included here, under general public services. The two totals are published at different times, so a small difference can also come from later revisions.'));
+        U.num(adjP, { label: 'Accounting adjustments, ' + year }), ') that are not spending on any one service. Interest on government debt is already included here, under debt interest and running the government. The two totals are published at different times, so a small difference can also come from later revisions.'));
     }
     const status = items.some((i) => i.point && i.point.status === 'forecast') ? 'mixed' : 'actual';
     const left = h('div', null, U.scopeChip(year, 'UK', status),
       U.barList(rows, { max: Math.max(...rows.map((r) => r.barValue)), unitHead: 'Out of every £100' }),
-      h('p', { class: 'small muted' }, 'Whole pounds, adding up to £100.' + (restNote || ' EU transactions and rounding are shown as “' + otherLabel.toLowerCase() + '”.')));
+      h('p', { class: 'small muted' }, 'Whole pounds, adding up to £100.' + (restNote || ' EU transactions and rounding are shown as “' + otherLabel.toLowerCase() + '”.')),
+      areaGuide(items));
     const right = h('div');
     if (top) {
       right.appendChild(U.squares({ on: top.int, bracket: top.int >= 1 ? top.text : null, title: top.label + ': ' + top.text + ' out of every £100',
@@ -118,6 +127,8 @@ UKPM.page(async () => {
     if (!ser) { U.state(fnHost, 'Series not available.', 'error'); return; }
     const vf = U.variantFor(ser);
     if (vf.fallback) fnHost.appendChild(U.note('warn', vf.fallback));
+    const blurb = U.AREA_BLURB[String(func).split('.').pop()];
+    if (blurb) fnHost.appendChild(h('p', null, blurb));
     fnHost.appendChild(U.columnChart(ser, vf.points, { heading: func === TOTAL ? 'All areas together, UK' : U.cap1(U.areaName(ser.id, short(ser))) + ', UK', caption: U.basisCaption(vf.variant, ix) + '.', sub: 'Source: HM Treasury, Public Expenditure Statistical Analyses.' }));
     const gn = U.gapsNote(ser); if (gn) fnHost.appendChild(gn);
     fnHost.appendChild(U.seriesTable(ser, vf.points, short(ser) + ' (' + U.basisCaption(vf.variant, ix) + ')'));
@@ -135,7 +146,7 @@ UKPM.page(async () => {
     recon: ['R1', 'R2'],
     method: ['The split by area is Table 5.2 of HM Treasury’s Public Expenditure Statistical Analyses (PESA), grouped by the international COFOG classification. It covers public sector spending on services across the whole UK.',
       'The ten areas do not quite add up to the total: EU transactions and rounding make up the rest, and are shown as “' + otherLabel.toLowerCase() + '” when large enough.',
-      'All government spending over time is total managed expenditure (TME) from the OBR Public Finances Databank, UK-wide. It is larger than spending on services because it also counts debt interest and other items.',
+      'All government spending over time is total managed expenditure (TME) from the OBR Public Finances Databank, UK-wide. It is larger than spending on services because it also counts accounting adjustments. Debt interest is in both: in the split by area it sits in general public services, shown here as “debt interest and running the government”.',
       'Each part out of £100 is that area divided by the total, for the same year and edition. Whole pounds use the largest-remainder method so they add up to exactly £100. Per-person amounts use the ONS population; per-household amounts use the ONS household count, which covers ' + U.perHousehold(ix).first + ' to ' + U.perHousehold(ix).last + ' only.'],
   });
 });

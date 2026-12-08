@@ -210,6 +210,14 @@
   see_also: [welfare, cofog]
   source_id: pesa
 
+- id: general-public-services
+  term: General public services
+  aliases: [debt interest and running the government]
+  plain: The official name for spending on interest on government debt and on running the government itself.
+  long: This is one of the purpose groups in the international spending classification. Most of it is interest on government debt. The rest pays for Parliament, collecting tax, aid to other countries and other central running costs. On this site we call it debt interest and running the government.
+  see_also: [cofog, debt-interest]
+  source_id: pesa
+
 - id: state-pension
   term: State Pension
   plain: A regular payment from the government to people who have reached State Pension age.

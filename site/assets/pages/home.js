@@ -98,7 +98,7 @@ UKPM.page(async () => {
     story.appendChild(band('b-where', 'Where it goes', 'Out of every £100, where does it go?', [
       h('p', null, 'Out of every £100 spent on public services across the UK in ' + sp.fiscal_year + ', ',
         first ? [h('strong', null, first.text), ' went on ' + first.label.toLowerCase() + ' – the biggest part by far.'] : ''),
-      h('p', { class: 'small muted' }, 'This is spending on services. Interest on debt is shown further down. ', h('a', { href: 'spending.html' }, 'See every area and every year'), '.')], grid));
+      h('p', { class: 'small muted' }, 'This is spending on services. Interest on government debt is counted inside “debt interest and running the government”. ', h('a', { href: 'spending.html' }, 'See every area and every year'), '.')], grid));
 
     /* Band 3: the three biggest parts, as 100 squares with a bracket */
     const trio = h('div', { class: 'trio' });
