@@ -274,16 +274,22 @@
   const AREA_NAMES = {
     social_protection: 'pensions and benefits', health: 'health', education: 'schools and education',
     economic_affairs: 'transport, business and the economy', public_order_safety: 'police, courts and prisons', public_order_and_safety: 'police, courts and prisons',
-    housing_community_amenities: 'housing and local services', housing_and_community_amenities: 'housing and local services', general_public_services: 'general public services',
+    housing_community_amenities: 'housing and local services', housing_and_community_amenities: 'housing and local services', general_public_services: 'debt interest and running the government',
     environment_protection: 'the environment', recreation_culture_religion: 'culture, sport and religion', defence: 'defence',
   };
   const AREA_BLURB = {
-    social_protection: 'This is help for people who are older, ill, disabled, out of work or on low incomes.',
+    social_protection: 'This is help for people who are older, ill, disabled, out of work or on low incomes, such as the State Pension and Universal Credit.',
     health: 'This covers hospitals, GPs and other health services.',
     education: 'This covers schools, colleges and universities.',
-    economic_affairs: 'This covers things like transport, support for business and help to find work.',
+    economic_affairs: 'This covers things like roads, railways, support for business, farming and help to find work.',
     public_order_and_safety: 'This covers the police, courts, prisons and fire services.',
     public_order_safety: 'This covers the police, courts, prisons and fire services.',
+    general_public_services: 'Officially called “general public services”. Most of it is interest on government debt. The rest is the cost of running the government itself, such as Parliament, collecting tax and aid to other countries.',
+    defence: 'This covers the armed forces and military equipment.',
+    housing_community_amenities: 'This covers housing, local street lighting, water supply and the upkeep of towns and neighbourhoods.',
+    housing_and_community_amenities: 'This covers housing, local street lighting, water supply and the upkeep of towns and neighbourhoods.',
+    environment_protection: 'This covers rubbish collection, recycling, sewage and pollution control.',
+    recreation_culture_religion: 'This covers parks, sports, libraries, museums and broadcasting.',
   };
   function areaName(seriesId, fallback) {
     const k = String(seriesId || '').split('.').pop();

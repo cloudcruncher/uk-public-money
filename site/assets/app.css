@@ -558,3 +558,9 @@ details.gaps-note > summary { cursor: pointer; color: var(--accent); min-height:
 .faq-know { max-width: 66ch; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
 .tips { max-width: 66ch; padding-left: 1.4em; }
 .tips li { margin: 0 0 10px; }
+
+.area-guide { margin: 12px 0 4px; }
+.area-guide summary { cursor: pointer; font-weight: 600; }
+.area-guide dl { margin: 8px 0 0; }
+.area-guide dt { font-weight: 600; margin-top: 8px; }
+.area-guide dd { margin: 2px 0 0; }
